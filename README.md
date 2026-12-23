@@ -77,3 +77,21 @@ Calendar, System Settings and the browser. How it was built: [OpenDive](https://
 ## License
 
 MIT
+
+## Voice demo and benchmark
+
+After the source install above, run `.venv/bin/python -m scripts.voice_demo` on macOS.
+The first run downloads Earlybird. Set `HF_HUB_OFFLINE=1` for subsequent offline runs.
+The demo synthesizes eight phrases with Samantha and replays them in 80 ms blocks
+without waiting for real time. It prints the final transcript and app match, without
+using the microphone or executing any action.
+
+On an Apple M5 Pro with Python 3.12, after one warm-up, five passes over the same
+six launch requests and two negative controls gave 40/40 expected routing decisions.
+Offline model load took 1.89 s. Processing 45.08 s of audio took 2.78 s (16.2× real time),
+with 68.3 ms median and 103.0 ms p95 per clip. Peak process RSS was 754 MiB.
+Timing excludes synthesis, loading and audio capture. This small synthetic check
+doesn't measure general speech accuracy, Kinglet inference or desktop response time.
+
+Upstream e9e71e0 test run: 671 passed, 15 skipped, 2 failed in test_live_voice.py
+(name bias lookup raised KeyError for _su and sample-open-spotify.wav was missing).
